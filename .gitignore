@@ -1,0 +1,27 @@
+# Local secrets and environment configuration
+.env
+.env.*
+!.env.example
+
+# Python build/runtime artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+backend/*.db
+
+# JavaScript build/runtime artifacts
+node_modules/
+.next/
+out/
+
+# Log files
+*.log
+
+# Mac package (pre-built distribution)
+OLIVINE-Mac-Package/
+OLIVINE-mac-package.zip
+__MACOSX/
+
+# Editor and operating-system artifacts
+.DS_Store
+Thumbs.db

@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+:root {
+  --color-1: 0 100% 63%;
+  --color-2: 270 100% 63%;
+  --color-3: 210 100% 63%;
+  --color-4: 195 100% 63%;
+  --color-5: 90 100% 63%;
+}
+
+@theme {
+  --color-color-1: hsl(var(--color-1));
+  --color-color-2: hsl(var(--color-2));
+  --color-color-3: hsl(var(--color-3));
+  --color-color-4: hsl(var(--color-4));
+  --color-color-5: hsl(var(--color-5));
+  --animate-rainbow: rainbow var(--speed, 2s) infinite linear;
+}
+
+@keyframes rainbow {
+  0% {
+    background-position: 0%;
+  }
+  100% {
+    background-position: 200%;
+  }
+}
+
+.animate-rainbow {
+  animation: rainbow var(--speed, 2s) infinite linear;
+}
+
+@layer base {
+  :root {
+    --midnight-navy: #071426;
+    --deep-ocean: #0B1F3A;
+    --glass-blue: #153B65;
+    --electric-blue: #398BFF;
+    --ice-cyan: #72D9F8;
+    --soft-white: #EAF3FF;
+    --muted-blue-grey: #8EA4C2;
+  }
+
+  body {
+    background-color: #071426;
+    color: #EAF3FF;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    overflow-x: hidden;
+  }
+
+  html, body {
+    max-width: 100%;
+  }
+}
+
+/* 3D Liquid Glass Utilities */
+.liquid-glass {
+  background: rgba(11, 31, 58, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(57, 139, 255, 0.18);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45), inset 0 1px 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.liquid-glass-card {
+  background: rgba(15, 39, 72, 0.60);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(114, 217, 248, 0.16);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5), inset 0 1px 2px 0 rgba(255, 255, 255, 0.15);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-glass-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(57, 139, 255, 0.45);
+  box-shadow: 0 16px 48px -10px rgba(7, 20, 38, 0.8), 0 0 20px -3px rgba(57, 139, 255, 0.25);
+}
+
+.liquid-glass-active {
+  background: linear-gradient(135deg, rgba(21, 59, 101, 0.75) 0%, rgba(57, 139, 255, 0.25) 100%);
+  border: 1px solid rgba(114, 217, 248, 0.45);
+  box-shadow: 0 0 25px -3px rgba(57, 139, 255, 0.35);
+}
+
+.liquid-glass-input {
+  background: rgba(7, 20, 38, 0.7);
+  border: 1px solid rgba(57, 139, 255, 0.25);
+  color: #EAF3FF;
+  backdrop-filter: blur(12px);
+  transition: all 0.2s ease;
+}
+
+.liquid-glass-input:focus {
+  outline: none;
+  border-color: #398BFF;
+  box-shadow: 0 0 15px rgba(57, 139, 255, 0.35);
+}
+
+.glow-blue {
+  box-shadow: 0 0 30px -5px rgba(57, 139, 255, 0.4);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 30px -5px rgba(114, 217, 248, 0.4);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(7, 20, 38, 0.8);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(57, 139, 255, 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(114, 217, 248, 0.5);
+}

@@ -4,7 +4,11 @@ import React, { useEffect, useState } from "react";
 import { Database, ShieldCheck, Link2 } from "lucide-react";
 import { fetchSchema, fetchHealth } from "@/services/api";
 
-export const DatabaseExplorerView: React.FC = () => {
+interface DatabaseExplorerProps {
+  onNavigate?: (tab: string) => void;
+}
+
+export const DatabaseExplorerView: React.FC<DatabaseExplorerProps> = ({ onNavigate }) => {
   const [schema, setSchema] = useState<any>(null);
   const [dbInfo, setDbInfo] = useState<any>(null);
   const [loading, setLoading] = useState(true);
@@ -26,9 +30,21 @@ export const DatabaseExplorerView: React.FC = () => {
           <h2 className="text-2xl font-bold text-white tracking-wide">Database Explorer</h2>
           <p className="text-xs text-[#8EA4C2]">Live relational schema inspection and referential integrity</p>
         </div>
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#398BFF]/10 border border-[#398BFF]/30 text-xs text-[#72D9F8]">
-          <Database size={15} />
-          <span>{dbInfo?.database_type || "Connected"}</span>
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#398BFF]/10 border border-[#398BFF]/30 text-xs text-[#72D9F8]">
+            <Database size={15} />
+            <span>{dbInfo?.database_type || "Connected"}</span>
+          </div>
+          {onNavigate && (
+            <button
+              onClick={() => onNavigate("db_settings")}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#398BFF]/20 hover:bg-[#398BFF]/30 border border-[#398BFF]/40 text-xs font-semibold text-[#72D9F8] hover:text-white transition-colors cursor-pointer shadow-sm"
+              title="Connect another database through URL or other options"
+            >
+              <Link2 size={14} />
+              <span>Link / Change Database</span>
+            </button>
+          )}
         </div>
       </div>
 

@@ -134,6 +134,7 @@ export default function Home() {
             { label: "Payments", href: "#payments", onClick: () => setCurrentTab("payments") },
             { label: "Deliveries", href: "#deliveries", onClick: () => setCurrentTab("deliveries") },
             { label: "Database", href: "#database", onClick: () => setCurrentTab("database") },
+            { label: "Database Connection", href: "#db_settings", onClick: () => setCurrentTab("db_settings") },
             { label: "Settings", href: "#settings", onClick: () => setCurrentTab("settings") },
           ],
           images: [
@@ -161,7 +162,7 @@ export default function Home() {
           {currentTab === "customers" && <CustomersView />}
           {currentTab === "products" && <ProductsView />}
           {currentTab === "orders" && <OrdersView />}
-          {currentTab === "database" && <DatabaseExplorerView />}
+          {currentTab === "database" && <DatabaseExplorerView onNavigate={setCurrentTab} />}
           {currentTab === "db_settings" && <DatabaseConnectionView />}
           {currentTab === "warp_carousel" && (
             <div className="w-full h-[calc(100vh-5rem)] flex flex-col overflow-hidden">
